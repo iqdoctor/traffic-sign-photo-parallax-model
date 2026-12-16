@@ -76,7 +76,7 @@ footer{padding:8px 0;font-size:13px}
  <figure><figcaption>Обзор · Яндекс.Карты, z18 · все координатные точки</figcaption><svg id="mapOverview" viewBox="0 0 650 450" role="img" aria-label="Обзорная подложка со всеми координатными точками"></svg></figure>
  <figure><figcaption>Переход E–W · фрагмент карты z18</figcaption><svg id="crosswalkMap" viewBox="280 175 100 70" role="img" aria-label="Увеличенный фрагмент карты Яндекса с концами перехода E и W"></svg></figure>
  </div>
- <p>Детальный контур вручную прослежен по границе зелёной заливки карты z19 и сопоставлен с аэрофотосъёмкой и панорамами 2025 года. Метки показаны в той же проекции Web Mercator: ромб — координата основания SUPPORT, круг — центр C1a₁, оранжевая точка — C19, бирюзовый прямоугольник — габарит автомобиля относительно метки CAR. Основание и центр C1a₁ разнесены примерно на 0,34 м и на этом масштабе почти накладываются. Ручная точка CAR остаётся отдельной от рассчитанного положения кузова.</p>
+ <p>Детальный контур вручную прослежен по границе зелёной заливки карты z19 и сопоставлен с аэрофотосъёмкой и панорамами 2025 года. Метки показаны в той же проекции Web Mercator: ромб — координата основания SUPPORT, круг — центр C1a₁, оранжевая точка — C19, бирюзовый прямоугольник — габарит автомобиля относительно метки CAR. Центр C1a₁ совмещён в плане с координатой основания стойки; соседний знак показан на 0,68 м левее по направлению camera-left как модельный интервал. Ручная точка CAR остаётся отдельной от рассчитанного положения кузова.</p>
  <p id="signLineNote"></p>
  <p id="crosswalkNote" class="readout"></p>
  <p>Панорамы помогают сопоставить форму выступающей части газона, кромку покрытия и положение автомобилей. Из-за перспективы и отсутствия координат съёмки панорамы используются здесь для качественной сверки контура; метрическая привязка показана только по растрам карты. Исходные кадры оставлены рядом, чтобы эти источники можно было сравнить отдельно.</p>
@@ -108,9 +108,9 @@ footer{padding:8px 0;font-size:13px}
  <div class="ranges four"><label>Ракурс <output id="orbitOut"></output><input type="range" id="orbitAngle" min="0" max="360" step="1"></label>
  <label>Высота взгляда <output id="elevOut"></output><input type="range" id="elev" min="0" max="90" step="1"></label>
  <label>CAM — центр кузова <output id="distanceOut"></output><input type="range" id="distance" min="10" max="100" step=".1"><small>Расстояние по земле</small></label>
- <label>Масштаб вида <output id="zoomOut"></output><input type="range" id="zoom" min="0.5" max="4" step=".05"><small>Вращение, спереди, сзади и боковые виды</small></label></div>
+ <label>Масштаб вида <output id="zoomOut"></output><input type="range" id="zoom" min="0.5" max="4" step=".05"><small id="zoomNote">Увеличение вокруг центра автомобиля</small></label></div>
  <div class="ranges three"><label>Здание · длина по карте <output id="buildingLengthOut"></output><input type="range" id="buildingLength" min="35" max="70" step=".5"></label><label>Здание · глубина по карте <output id="buildingDepthOut"></output><input type="range" id="buildingDepth" min="18" max="45" step=".5"></label><label>Здание · высота по фото <output id="buildingHeightOut"></output><input type="range" id="buildingHeight" min="4" max="25" step=".5"></label></div>
- <p>Потяните сцену для вращения. Для видов вращения, спереди, сзади, сбоку и сверху выбирайте масштаб ползунком выше; фокус «Автомобиль» увеличивает машину отдельно от здания. Масштабирование не меняет мировые координаты. Кадр из CAM использует собственную центральную проекцию. Переключатель «Здание» исключает его из подгонки общего вида, когда здание скрыто. Схема справа сверху показывает плановое положение CAM относительно центра O: ползунок расстояния двигает метку CAM, сохраняя автомобиль, знаки и информационный стенд на месте. Пунктир от зеркала к C19 не моделирует отражение.</p></div></article>
+ <p>Потяните сцену для вращения. Для видов вращения, спереди, сзади, сбоку и сверху выбирайте масштаб ползунком выше; центр кузова остаётся в центре вида, когда меняется масштаб. Фокус «Автомобиль» подбирает крупный вид кузова отдельно от здания. Масштабирование не меняет мировые координаты. Кадр из CAM использует собственную центральную проекцию. Переключатель «Здание» исключает его из подгонки общего вида, когда здание скрыто. Схема справа сверху показывает плановое положение CAM относительно центра O: ползунок расстояния двигает метку CAM, сохраняя автомобиль, знаки и информационный стенд на месте. Пунктир от зеркала к C19 не моделирует отражение.</p></div></article>
  <article><div class="bar"><h2><i>02</i>План местности</h2><button id="planSVG">SVG</button></div>
  <div id="plan" class="graphic"></div>
  <div class="inner"><div class="buttons" data-set="planMode"><button value="north">Опоры</button><button value="driver">По ходу авто</button><button value="site">Вся карта и CAM</button><button value="pair">Пара крупно</button><button value="crosswalk">Переход E–W</button></div>
@@ -152,9 +152,9 @@ footer{padding:8px 0;font-size:13px}
  </div>
 </section>
 <section id="coords" class="block"><div class="bar"><h2><i>04</i>Координаты и высоты</h2><button id="resetPoints">Восстановить точки</button></div>
- <div class="inner"><p>X направлен на восток, Y на север. Начало системы — исходная CAM. Z задаёт высоту камеры или центра знака над землёй. CAR — наземная метка. C1a₁ расположен справа на общей стойке пары; левый круг обозначает только положение соседнего диска. Высота его центра и расстояние между знаками приблизительно сопоставлены по кадру.</p>
+ <div class="inner"><p>X направлен на восток, Y на север. Начало системы — исходная CAM. Z задаёт высоту камеры или центра знака над землёй. CAR — наземная метка. C1a₁ расположен справа на общей стойке пары; левый круг обозначает только положение соседнего диска. Высота центра и расстояние между знаками приблизительно сопоставлены по кадру.</p>
  <div class="table"><table><thead><tr><th>Объект</th><th>X, м</th><th>Y, м</th><th>Z, м</th><th>Широта, °</th><th>Долгота, °</th><th>Источник XY</th><th></th></tr></thead><tbody id="points"></tbody></table></div>
- <p>Координаты WGS84 выведены с запасом знаков для воспроизведения расчёта. Это не оценка точности. Числовые поля позволяют менять каждую координату независимо, в том числе для двух знаков пары.</p></div>
+ <p>Координаты WGS84 выведены с запасом знаков для воспроизведения расчёта. Это не оценка точности. Плановые координаты SUPPORT и центра C1a₁ связаны: изменение X/Y любой из этих двух точек перемещает их вместе. Высота центра знака редактируется отдельно; остальные точки можно перемещать независимо.</p></div>
 </section>
 <section id="settings" class="pair">
  <article><div class="bar"><h2><i>05</i>Ось кузова и привязка CAR</h2></div><div class="inner">
@@ -307,8 +307,10 @@ function fittedScenario(){
  return r;
 }
 function placeSignPair(s,separation=.68,height=3.0){
- const right=camera(s).right,n=Math.hypot(right[0],right[1]),dx=right[0]/n*separation/2,dy=right[1]/n*separation/2;
- s.p.RIGHT=[s.p.SUPPORT[0]+dx,s.p.SUPPORT[1]+dy,height];
+ const right=camera(s).right,n=Math.hypot(right[0],right[1]),dx=right[0]/n*separation,dy=right[1]/n*separation;
+ // The map coordinate marks the shared post and the right-hand C1a₁ sign.
+ // Put that sign over the post; place the neighboring sign to its left.
+ s.p.RIGHT=[s.p.SUPPORT[0],s.p.SUPPORT[1],height];
  s.p.LEFT=[s.p.SUPPORT[0]-dx,s.p.SUPPORT[1]-dy,height];
 }
 function lawnScenario(){
@@ -319,11 +321,10 @@ function lawnScenario(){
 }
 function lineScenario(){
  const r=fittedScenario(),axis=mul(buildingAlongVector,1/buildingAlongLength);
- const cameraRight=camera(r).right,faceOffset=mul([cameraRight[0],cameraRight[1]],.34/Math.hypot(cameraRight[0],cameraRight[1]));
- const signCenter=[r.p.SUPPORT[0]+faceOffset[0],r.p.SUPPORT[1]+faceOffset[1]];
+ const signCenter=[r.p.SUPPORT[0],r.p.SUPPORT[1]];
  const fromC19=sub(signCenter,r.p.C19);
  const projectedCenter=[r.p.C19[0]+axis[0]*dot(fromC19,axis),r.p.C19[1]+axis[1]*dot(fromC19,axis)];
- r.p.SUPPORT=[projectedCenter[0]-faceOffset[0],projectedCenter[1]-faceOffset[1],0];
+ r.p.SUPPORT=[projectedCenter[0],projectedCenter[1],0];
  r.hypothesis='building-edge-line';placeSignPair(r,.68,3.0);
  return r;
 }
@@ -424,8 +425,8 @@ function provenance(s,id){
  if(id==='CAR')return 'Точка на карте Яндекса';
  if(id==='C19')return 'Луч из CAM через (451; 75), Z 3,53 м; сдвиг 0,10 м camera-left';
  if(id==='SUPPORT')return 'Точка 55.640220, 37.533699 из скриншота карты, ранее S₁';
- if(id==='RIGHT')return 'Центр знака; смещение 0,34 м от SUPPORT по camera-right';
- if(id==='LEFT')return 'Соседний диск; смещение 0,34 м от SUPPORT по camera-left';
+ if(id==='RIGHT')return 'Центр правого знака C1a₁ совмещён в плане с SUPPORT — координатой стойки';
+ if(id==='LEFT')return 'Соседний знак; смещение 0,68 м от C1a₁ по camera-left, модельный интервал';
  if(id==='FAR')return 'Прежняя точка на карте';
  if(!base)return 'Ориентир карты';
  return 'Прежняя привязка';
@@ -433,7 +434,7 @@ function provenance(s,id){
 function exportRows(s){
  const m=model(s);
  const rows=Object.entries({...s.p,...landmarks}).map(([id,p])=>[names[id],p,provenance(s,id)]);
- rows.push(['Опора пары C1a₁ · расчётная',m.pairBase,'Координата опоры из SUPPORT']);
+ rows.push(['Стойка C1a₁ · основание',m.pairBase,'Координата SUPPORT из Яндекс.Карт']);
  m.building.ground.forEach((p,i)=>rows.push([`Здание · угол ${i+1}`,p,'Оценочный контур по карте']));
  m.stand.forEach((p,i)=>rows.push([`Инфостенд · угол ${i+1}`,p,'Фиксированная модель по исходной CAM-проекции']));
  rows.push(['O',m.center,'Условный центр кузова'],['Зеркало',m.mirror,'Условное положение'],['15 м',m.end,'Конец отрезка вдоль стрелки']);
@@ -632,7 +633,7 @@ function drawObjects(s,m,c,photo=false){
   for(const id of ['C19','RIGHT','FAR']){
    if(!visibleSign(s,id,photo))continue;
    const p=s.p[id],from=id==='RIGHT'?P(m.pairBase):P(zero(p)),
-    to=id==='RIGHT'?P(m.pairCenter):P(p);
+    to=P(p);
    if(!from||!to)continue;
    const stroke=Math.max(1.7,Math.min(7,photo?(.055*s.focal/to[2]):.066*c.scale));
    let pole=line(from,to,'#465b6b',stroke)+line(from,to,'#b1bcc4',stroke*.45);
@@ -680,10 +681,15 @@ function ortho(s,m,width,height){
  const fit=s.focus==='crosswalk'?crosswalk.bars.flat():s.focus==='car'?vehicle:
   s.focus==='near'?[...vehicle,...signs.filter(p=>p!==m.FAR&&p!==m.end)]:
   [...vehicle,...signs,...(s.showBuilding?[...m.building.ground,...m.building.roof]:[]),...(s.showStand?m.stand:[])];
- const xs=fit.map(p=>dot(p,right)),ys=fit.map(p=>dot(p,up));
- const mx=(Math.min(...xs)+Math.max(...xs))/2,my=(Math.min(...ys)+Math.max(...ys))/2;
- const scale=Math.min((width-145)/(Math.max(...xs)-Math.min(...xs)+.45),(height-113)/(Math.max(...ys)-Math.min(...ys)+.45))*s.zoom;
- const project=p=>[width/2+(dot(p,right)-mx)*scale,height/2+(my-dot(p,up))*scale,dot(p,look)];
+ const xs=fit.map(p=>dot(p,right)),ys=fit.map(p=>dot(p,up)),pivot=s.focus==='crosswalk'?crosswalk.center:m.center;
+ const px=dot(pivot,right),py=dot(pivot,up);
+ const halfWidth=Math.max(...xs.map(x=>abs(x-px))),halfHeight=Math.max(...ys.map(y=>abs(y-py)));
+ const fitScale=Math.min((width-145)/(2*halfWidth+.45),(height-113)/(2*halfHeight+.45));
+ const scale=fitScale*s.zoom;
+ // Keep the selected object at the viewport center while zooming. In every
+ // orthographic view the car is the anchor; the crossing is the exception.
+ const project=p=>[width/2+(dot(p,right)-px)*scale,
+  height/2+(py-dot(p,up))*scale,dot(p,look)];
  return {scale,project,eye:add(m.center,mul(look,-1e5)),a,e};
 }
 function orbitView(s){
@@ -911,6 +917,7 @@ function sync(){
  for(const id of ['yaw','pitch','roll'])show(id+'Out',fmt(s[id],1)+'°');
  show('headingOut',fmt(s.heading,3)+'°');show('faceOut',fmt(s.face,2)+'°');
  show('distanceOut',mText(cameraDistance(s)));get('distance').value=cameraDistance(s);show('zoomOut',s.zoom.toFixed(2).replace('.',',')+'×');show('opacityOut',s.opacity+' %');show('focalOut',s.focal+' px');
+ show('zoomNote',s.focus==='crosswalk'?'Увеличение вокруг центра перехода':'Увеличение вокруг центра автомобиля');
  show('buildingLengthOut',mText(s.buildingLength));show('buildingDepthOut',mText(s.buildingDepth));show('buildingHeightOut',mText(s.buildingHeight));
  show('sideOut',mText(s.side*W/2));show('alongOut',mText(s.along*s.L/2));
 }
@@ -927,14 +934,27 @@ function editorRows(){
   el.oninput=()=>{
    if(!el.value||!el.validity.valid)return;
    delete state.hypothesis;
-   state.p[el.dataset.point][Number(el.dataset.axis)]=Number(el.value);
+   setPointCoordinate(el.dataset.point,Number(el.dataset.axis),Number(el.value));
    render();
   };
   el.onblur=()=>el.value=state.p[el.dataset.point][Number(el.dataset.axis)].toFixed(3);
  }
  for(const b of get('points').querySelectorAll('button'))b.onclick=()=>{
-  const id=b.dataset.reset;state.p[id]=[...defaults().p[id]];render();
+  const id=b.dataset.reset,d=defaults().p;
+  if(id==='SUPPORT'||id==='RIGHT'){state.p.SUPPORT=[...d.SUPPORT];state.p.RIGHT=[...d.RIGHT]}
+  else state.p[id]=[...d[id]];
+  render();
  };
+}
+function setPointCoordinate(id,axis,value){
+ if((id==='SUPPORT'||id==='RIGHT')&&axis<2){state.p.SUPPORT[axis]=value;state.p.RIGHT[axis]=value}
+ else state.p[id][axis]=value;
+}
+function movePlanPoint(id,point){
+ const x=clamp(point[0],-500,500),y=clamp(point[1],-500,500);
+ if(id==='SUPPORT'||id==='RIGHT'){
+  state.p.SUPPORT[0]=state.p.RIGHT[0]=x;state.p.SUPPORT[1]=state.p.RIGHT[1]=y;
+ }else state.p[id]=[x,y,state.p[id][2]];
 }
 function syncPoints(){
  for(const el of get('points').querySelectorAll('input'))if(document.activeElement!==el)el.value=state.p[el.dataset.point][Number(el.dataset.axis)].toFixed(3);
@@ -970,7 +990,7 @@ function render(){
  show('lateral',signed(m.lateral,'слева','справа'));show('forward',signed(m.forward,'впереди','позади'));
  show('radial',mText(m.radial));show('gap',mText(m.gap));show('signLine',mText(m.signPairDistance)+' · '+fmt(m.signLineEdgeDifference,1)+'° · Δ⊥ '+mText(m.lineOffset));
  const coordinateModel=model(defaults()),hypothesisShift=dist(lineScenario().p.SUPPORT,defaults().p.SUPPORT);
- show('signLineNote',`В координатной версии центры C1a₁ и C19 разделены на ${mText(coordinateModel.signPairDistance)}; линия между ними отклоняется от выбранного ребра здания B на ${fmt(coordinateModel.signLineEdgeDifference,1)}°, а поперечное расстояние центра C1a₁ от параллельной линии через C19 составляет ${mText(coordinateModel.lineOffset)}. Хорда длинного участка контура газона между точками карты (260; 252) и (339; 70) отличается от направления ребра B на ${fmt(coordinateModel.lawnChordEdgeDifference,1)}°. Гипотеза «C1a₁ ∥ ребру B» сдвигает опору на ${mText(hypothesisShift)} от исходной координаты и совмещает центр C1a₁ с линией через C19.`);
+ show('signLineNote',`В координатной версии центр C1a₁ совмещён в плане с отмеченной координатой стойки SUPPORT. Центры C1a₁ и C19 разделены на ${mText(coordinateModel.signPairDistance)}; линия между ними отклоняется от выбранного ребра здания B на ${fmt(coordinateModel.signLineEdgeDifference,1)}°, а поперечное расстояние центра C1a₁ от параллельной линии через C19 составляет ${mText(coordinateModel.lineOffset)}. Хорда длинного участка контура газона между точками карты (260; 252) и (339; 70) отличается от направления ребра B на ${fmt(coordinateModel.lawnChordEdgeDifference,1)}°. Гипотеза «C1a₁ ∥ ребру B» сдвигает стойку на ${mText(hypothesisShift)} от исходной координаты и совмещает центр знака C1a₁ с линией через C19.`);
  const mirrorDelta=sub(m.base,m.mirror),mirrorLeft=dot(mirrorDelta,m.left),mirrorForward=dot(mirrorDelta,m.fwd);
  show('mirrorNote',`От условного левого зеркала до C19 — ${signed(mirrorLeft,'слева','справа')} и ${signed(mirrorForward,'впереди','позади')}.`);
  const outside=['C19','RIGHT','FAR'].filter(id=>!inLawn(s.p[id])),carCornersInside=m.corners.filter(inLawn).length,carFullyInside=carCornersInside===m.corners.length,carCrossesLawn=vehicleIntersectsLawn(s,m);
@@ -1012,7 +1032,7 @@ get('plan').onpointermove=e=>{
  if(!drag)return;
  const [x,y]=pointer(e,get('plan').firstElementChild);
  const delta=drag.transform.delta(x-drag.origin[0],y-drag.origin[1]),p=add(drag.p,delta);
- state.p[drag.id]=[clamp(p[0],-500,500),clamp(p[1],-500,500),p[2]];render();
+ movePlanPoint(drag.id,p);render();
 };
 get('orbit').onpointerdown=e=>{
  if(e.button!==0||state.orbitMode==='cam')return;
@@ -1065,7 +1085,7 @@ for(const id of ['u','v']){
  };
  get(id).onblur=()=>{get(id).value=state[id];proposal()};
 }
-get('apply').onclick=()=>{const p=proposal();if(p){state.p[state.target]=p;render()}};
+get('apply').onclick=()=>{const p=proposal();if(p){if(state.target==='RIGHT'){setPointCoordinate('RIGHT',0,p[0]);setPointCoordinate('RIGHT',1,p[1]);state.p.RIGHT[2]=p[2]}else state.p[state.target]=p;render()}};
 get('fitScenario').onclick=()=>{state={...state,...fittedScenario()};delete state.hypothesis;render()};
 get('lawnScenario').onclick=()=>{state={...state,p:lawnScenario().p,heading:26,side:.7,along:-.85};delete state.hypothesis;render()};
 get('lineScenario').onclick=()=>{state={...state,...lineScenario()};render()};
